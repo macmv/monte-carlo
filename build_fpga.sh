@@ -3,7 +3,9 @@
 set -euo pipefail
 
 # fpga gen
+set +u
 source /tools/Xilinx/Vivado/2024.2/settings64.sh
+set -u
 export XILINXD_LICENSE_FILE=2100@localhost
 
 pushd fpga
@@ -15,9 +17,11 @@ XSA_DIR="${PROJECT_ROOT}/fpga/project_main"
 XSA_FILE="${XSA_DIR}/project_main.xsa"
 DTG_DIR="dtg"
 
+# Xilinx settings scripts reference unset vars (e.g. PYTHONPATH)
+set +u
 source /tools/Xilinx/Vitis/2024.2/settings64.sh
+set -u
 
-rm -rf "${PROJECT_ROOT:?}/${DTG_DIR:?}"
 mkdir -p ${PROJECT_ROOT}/${DTG_DIR}
 xsct -eval "source /tools/Xilinx/Vitis/2024.2/scripts/xsct/sdtgen/sdtgen.tcl; sdtgen set_dt_param -xsa ${PROJECT_ROOT}/fpga/project_main/project_main.xsa -dir ${PROJECT_ROOT}/${DTG_DIR}; sdtgen generate_sdt"
 
