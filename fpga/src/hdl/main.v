@@ -41,7 +41,7 @@ module main
    //assign led1_b = 0;
          
    wire clk_50MHz;
-   wire proc_clk
+   wire proc_clk;
    
    wire [255:0] regs_in;
    wire [255:0] regs_out;
