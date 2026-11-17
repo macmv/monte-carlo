@@ -1,0 +1,23 @@
+# Vivado generated project (regenerate with fpga/create.tcl)
+fpga/project_main/
+.Xil/
+*.jou
+*.log
+*.str
+vivado_pid*.zip
+NA/
+
+# Device tree / SDT output from build_fpga.sh
+dtg/
+
+# Vitis workspace and unpacked XSA
+vitis/ws/
+vitis/hw/
+vitis/_ide/
+.analytics
+*.elf
+
+# Editor / OS cruft
+*.swp
+*~
+.DS_Store
