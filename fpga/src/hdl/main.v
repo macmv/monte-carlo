@@ -23,6 +23,8 @@ module main
    inout 	FIXED_IO_ps_porb,
    inout 	FIXED_IO_ps_srstb,
 
+   input 	clk, // connected to H16
+
    output 	led0_r,
    output 	led0_g,
    output 	led0_b,
@@ -39,6 +41,7 @@ module main
    //assign led1_b = 0;
          
    wire clk_50MHz;
+   wire proc_clk
    
    wire [255:0] regs_in;
    wire [255:0] regs_out;
@@ -46,14 +49,19 @@ module main
    
    assign regs_in = regs_out;
    assign rgb_sel = regs_out[34:32];
-      
-   duty50 duty50_inst
-    (
-        .clk(clk_50MHz),
-        .sig_in(rgb_sel),
-        .sig_out({led1_r, led1_g, led1_b})
-    );
-   
+
+   // clock wizard magic
+   clk_wiz_1 clk_wiz_inst(
+     .clk_in1 (clk),
+     .clk_out1(proc_clk)
+   );
+
+   duty50 duty50_inst(
+     .clk(clk_50MHz),
+     .sig_in(rgb_sel),
+     .sig_out({led1_r, led1_g, led1_b})
+   );
+
    design_main design_main_inst
      (
       .DDR_addr(DDR_addr),
