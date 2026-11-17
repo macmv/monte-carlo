@@ -8,12 +8,15 @@
 int main(void)
 {
     xil_printf("Blinking LED\r\n");
+    unsigned char counter = 0;
 
     while (1) {
-        Xil_Out32(LED_REG_ADDR, 0x1);
-        usleep(500000);
-        Xil_Out32(LED_REG_ADDR, 0x0);
-        usleep(500000);
+	if (counter >= 8) {
+	    counter = 0;
+	}
+	Xil_Out32(LED_REG_ADDR, counter);
+	usleep(1000000);
+	counter++;
     }
 
     return 0;
