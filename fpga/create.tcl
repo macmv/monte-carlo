@@ -38,6 +38,18 @@ if {[llength $xdc_files] > 0} {
     puts "WARNING: no .xdc files found in $xdc_dir"
 }
 
+set ip_dir [file join $src_dir "ip"]
+set xci_files [glob -nocomplain [file join $ip_dir "*" "*.xci"]]
+
+if {[llength $xci_files] > 0} {
+    # import_files copies each .xci into project_main.srcs so generated
+    # outputs land in the (gitignored) project dir, not in src/ip.
+    import_files -fileset sources_1 -norecurse $xci_files
+    foreach ip [get_ips] {
+        generate_target all [get_files [get_property IP_FILE $ip]]
+    }
+}
+
 set_property top main [current_fileset]
 update_compile_order -fileset sources_1
 
