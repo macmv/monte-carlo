@@ -55,7 +55,7 @@ module tb;
   always #5 clk = ~clk;
 
   initial begin
-    $dumpfile("tb_mc_pi.vcd");
+    $dumpfile("out/mc_pi_tb.vcd");
     $dumpvars(0, mc_pi_inst);
 
     rst_n <= 1'b0;
