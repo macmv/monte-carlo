@@ -56,11 +56,38 @@ module main
      .clk_out1(proc_clk)
    );
 
-   duty50 duty50_inst(
-     .clk(clk_50MHz),
-     .sig_in(rgb_sel),
-     .sig_out({led1_r, led1_g, led1_b})
+   wire rst_n;
+   wire en;
+   (* MARK_DEBUG = "TRUE" *)
+   wire [31:0] word;
+   (* MARK_DEBUG = "TRUE" *)
+   wire        word_valid;
+   (* MARK_DEBUG = "TRUE" *)
+   wire [31:0] word_count;
+   (* MARK_DEBUG = "TRUE" *)
+   wire [31:0] trip_count;
+   (* MARK_DEBUG = "TRUE" *)
+   wire busy;
+   (* MARK_DEBUG = "TRUE" *)
+   wire error;
+
+   ro_trng ro_trng_inst(
+      .clk(proc_clk),
+      .rst(rst_n),
+      .en(en),
+      .word(word),
+      .word_valid(word_valid),
+      .word_count(word_count),
+      .trip_count(trip_count),
+      .busy(busy),
+      .error(error)
    );
+
+   // duty50 duty50_inst(
+   //   .clk(clk_50MHz),
+   //   .sig_in(rgb_sel),
+   //   .sig_out({led1_r, led1_g, led1_b})
+   // );
 
    design_main design_main_inst
      (
