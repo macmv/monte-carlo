@@ -72,7 +72,7 @@ module main(
 
   ro_trng ro_trng_inst(
     .clk(proc_clk),
-    .rst(rst_n),
+    .rst_n(rst_n),
     .en(en),
     .word(word),
     .word_valid(word_valid),
