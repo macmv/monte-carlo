@@ -5,7 +5,7 @@ module mc_pi (
   input wire        in_valid,
   output reg [31:0] trials,
   output reg [31:0] over
-  );
+);
 
   reg [15:0] x;
   reg [15:0] y;
