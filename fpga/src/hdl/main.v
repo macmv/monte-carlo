@@ -70,7 +70,10 @@ module main(
   (* MARK_DEBUG = "TRUE" *)
   wire error;
 
-  ro_trng ro_trng_inst(
+  assign en = 1;
+  assign rst_n = regs_in[0];
+
+  ro_trng u_trng(
     .clk(proc_clk),
     .rst_n(rst_n),
     .en(en),
@@ -81,6 +84,8 @@ module main(
     .busy(busy),
     .error(error)
   );
+
+  assign led1_r = ^word;
 
   // duty50 duty50_inst(
   //   .clk(clk_50MHz),
