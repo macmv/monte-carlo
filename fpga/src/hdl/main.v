@@ -57,35 +57,37 @@ module main(
 
   wire rst_n;
   wire en;
+
+  assign en = 1;
+  assign rst_n = 1; // regs_in[0];
+
   (* MARK_DEBUG = "TRUE" *)
   wire [31:0] word;
   (* MARK_DEBUG = "TRUE" *)
-  wire        word_valid;
-  (* MARK_DEBUG = "TRUE" *)
-  wire [31:0] word_count;
-  (* MARK_DEBUG = "TRUE" *)
   wire [31:0] trip_count;
   (* MARK_DEBUG = "TRUE" *)
-  wire busy;
+  wire [31:0] trials;
   (* MARK_DEBUG = "TRUE" *)
-  wire error;
+  wire [31:0] over;
 
-  assign en = 1;
-  assign rst_n = regs_in[0];
-
-  ro_trng u_trng(
+  rng rng(
     .clk(proc_clk),
     .rst_n(rst_n),
-    .en(en),
-    .word(word),
-    .word_valid(word_valid),
-    .word_count(word_count),
-    .trip_count(trip_count),
-    .busy(busy),
-    .error(error)
+    .out_word(word),
+    .trip_count(trip_count)
   );
 
-  assign led1_r = ^word;
+  mc_pi mc_pi(
+    .clk(proc_clk),
+    .rst_n(rst_n),
+    .in_word(word),
+    .in_valid(en),
+    .trials(trials),
+    .over(over)
+  );
+
+  // Put some load on the sucker.
+  assign led1_r = trials ^ over;
 
   // duty50 duty50_inst(
   //   .clk(clk_50MHz),
