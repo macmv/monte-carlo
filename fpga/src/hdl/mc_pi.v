@@ -27,16 +27,16 @@ module mc_pi (
     s3_valid <= s2_valid;
 
     if (!rst_n) begin
-      x <= '0;
-      y <= '0;
-      s1_valid <= '0;
-      x_sq <= '0;
-      y_sq <= '0;
-      s2_valid <= '0;
-      value <= '0;
-      s3_valid <= '0;
-      over <= '0;
-      trials <= '0;
+      x <= 0;
+      y <= 0;
+      s1_valid <= 0;
+      x_sq <= 0;
+      y_sq <= 0;
+      s2_valid <= 0;
+      value <= 0;
+      s3_valid <= 0;
+      over <= 0;
+      trials <= 0;
     end
 
     if (s3_valid) begin
