@@ -23,6 +23,7 @@ module main(
   inout        FIXED_IO_ps_srstb,
 
   input        clk, // connected to H16
+  input        btn0, // connected to D20
 
   output       led0_r,
   output       led0_g,
@@ -58,8 +59,16 @@ module main(
   wire rst_n;
   wire en;
 
+  (* ASYNC_REG = "TRUE" *) reg b0;
+  (* ASYNC_REG = "TRUE" *) reg b1;
+
+  always @(posedge proc_clk) begin
+    b0 <= btn0;
+    b1 <= b0;
+  end
+
   assign en = 1;
-  assign rst_n = 1; // regs_in[0];
+  assign rst_n = ~b1;
 
   (* MARK_DEBUG = "TRUE" *)
   wire [31:0] word;
