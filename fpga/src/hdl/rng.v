@@ -33,7 +33,6 @@ module rng(
   );
 
   reg [31:0] prev_trng_word;
-  assign out_valid = 1;
 
   always @(posedge clk) begin
     if (!rst_n) begin
