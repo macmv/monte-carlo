@@ -111,7 +111,7 @@ module main(
     .run(run),
     .atrials(atrials),
     .aover(aover),
-    .aack(aack),
+    .aack(aack)
   );
 
   always @(posedge aclk) begin
