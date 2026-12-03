@@ -1,10 +1,10 @@
 #include "sleep.h"
 #include "xil_io.h"
 #include "xil_printf.h"
+#include "xiltimer.h"
 #include "xparameters.h"
-#include "xtime_l.h"
 #include <math.h>
-#include <unistd.h>
+
 #define CNTRL (XPAR_AXIL_REGS_0_BASEADDR)
 #define LED_REG_ADDR (XPAR_AXIL_REGS_0_BASEADDR + 0x04)
 #define TRIALS (XPAR_AXIL_REGS_0_BASEADDR + 0x08)
