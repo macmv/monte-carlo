@@ -1,4 +1,4 @@
-`timescale 1us/1ps
+`timescale 1ns/1ps
 
 module tb;
   reg clk = 0;
@@ -7,14 +7,14 @@ module tb;
 
   reg [31:0] errors = 0;
 
-  reg aclk, arst_n, arun, areq;
+  reg aclk = 0, arst_n = 0, arun = 0, areq = 0;
   wire aack;
-  reg [31:0] atrials;
-  reg [31:0] aover;
+  wire [31:0] atrials;
+  wire [31:0] aover;
 
-  reg run;
-  reg [31:0] trials;
-  reg [31:0] over;
+  wire run;
+  reg [31:0] trials = 0;
+  reg [31:0] over = 0;
 
   pi_cdc pi_cdc_inst(
     .aclk(aclk),
@@ -57,10 +57,20 @@ module tb;
     end
   end
 
+  task automatic assert_eq(int a, int b);
+    begin
+      if (a != b) begin
+        $error("expected %h, got %h", b, a);
+      end
+    end
+  endtask
+
   task automatic request();
     int count;
     begin
+      @(posedge aclk);
       areq <= 1;
+
       count = 0;
       while (!aack && count < 500) begin
         @(posedge aclk);
@@ -70,11 +80,30 @@ module tb;
       if (count >= 500) begin
         $error("No ack after 500 cycles");
       end
-  
+
       #1;
-  
-      if (trials != over - 5) begin
-        $error("Torn pair, got trials: %h, over: %h", trials, over);
+
+      if (run) begin
+        if (aover != atrials - 5) begin
+          $error("Torn pair, got trials: %h, over: %h", atrials, aover);
+        end
+      end else begin
+        if (aover != 0 || atrials != 0) begin
+          $error("Expected trials = over = 0, got trials: %h, over: %h", atrials, aover);
+        end
+      end
+
+      @(posedge aclk);
+      areq <= 0;
+
+      count = 0;
+      while (aack && count < 500) begin
+        @(posedge aclk);
+        count++;
+      end
+
+      if (count >= 500) begin
+        $error("ack was not reset after 500 cycles");
       end
     end
   endtask
@@ -86,11 +115,21 @@ module tb;
 
     // test it!
 
+    arst_n <= 1;
+
     arun <= 0;
+    #50;
+
     request();
+    assert_eq(atrials, 0);
+    assert_eq(aover, 0);
 
     arun <= 1;
+    #100; // let it run for a little while
+
     request();
+    assert_eq(atrials, 10);
+    assert_eq(aover, 5);
 
     $finish;
   end
