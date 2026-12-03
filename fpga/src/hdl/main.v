@@ -40,7 +40,7 @@ module main(
   //assign led1_g = 0;
   //assign led1_b = 0;
 
-  wire clk_50MHz;
+  wire aclk;
   wire proc_clk;
 
   wire [255:0] regs_in;
@@ -59,16 +59,7 @@ module main(
   wire rst_n;
   wire en;
 
-  (* ASYNC_REG = "TRUE" *) reg b0;
-  (* ASYNC_REG = "TRUE" *) reg b1;
-
-  always @(posedge proc_clk) begin
-    b0 <= btn0;
-    b1 <= b0;
-  end
-
   assign en = 1;
-  assign rst_n = ~b1;
 
   (* MARK_DEBUG = "TRUE" *)
   wire [31:0] word;
@@ -94,6 +85,41 @@ module main(
     .trials(trials),
     .over(over)
   );
+
+  wire arun, areq, aack, aover, atrials;
+  assign arun = regs_out[0];
+  assign areq = regs_out[1];
+
+  assign regs_in[0:31]    = {30'b0, areq, arun}; // 0x0-0x04   cntrl
+  assign regs_in[32:63]   = {29'b0, rgb_sel};    // 0x04-0x08  led readback
+  assign regs_in[64:95]   = atrials;             // 0x08-0x0c  trials
+  assign regs_in[96:127]  = aover;               // 0x0c-0x10  over
+  assign regs_in[128:159] = {31b'0, aack};       // 0x10-0x14  status
+  assign regs_in[160:191] = 32b'0;               // 0x14-0x1c
+
+  wire run;
+  assign rst_n = run;
+
+  pi_cdc pi_cdc(
+    .aclk(aclk),
+    .clk(proc_clk),
+    .arst_n(),      // FROM AXIL
+    .arun(arun),
+    .areq(areq),
+    .trials(trials),
+    .over(over),
+    .run(run),
+    .atrials(atrials),
+    .aover(aover),
+    .aack(aack),
+  );
+
+  always @(posedge aclk) begin
+    if (arst_n) begin
+      arun <= 0;
+      areq <= 0;
+    end
+  end
 
   // Put some load on the sucker.
   assign led1_r = trials ^ over;
@@ -127,7 +153,7 @@ module main(
     .FIXED_IO_ps_porb(FIXED_IO_ps_porb),
     .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
 
-    .clk_50MHz(clk_50MHz),
+    .clk_50MHz(aclk),
     .rstn_50MHz(),
 
     .regs_out(regs_out),
