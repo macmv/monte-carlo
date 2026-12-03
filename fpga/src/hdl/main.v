@@ -90,12 +90,12 @@ module main(
   assign arun = regs_out[0];
   assign areq = regs_out[1];
 
-  assign regs_in[0:31]    = {30'b0, areq, arun}; // 0x0-0x04   cntrl
-  assign regs_in[32:63]   = {29'b0, rgb_sel};    // 0x04-0x08  led readback
-  assign regs_in[64:95]   = atrials;             // 0x08-0x0c  trials
-  assign regs_in[96:127]  = aover;               // 0x0c-0x10  over
-  assign regs_in[128:159] = {31'b0, aack};       // 0x10-0x14  status
-  assign regs_in[160:191] = 32'b0;               // 0x14-0x1c
+  assign regs_in[31:0]    = {30'b0, areq, arun}; // 0x0-0x04   cntrl
+  assign regs_in[63:32]   = {29'b0, rgb_sel};    // 0x04-0x08  led readback
+  assign regs_in[95:64]   = atrials;             // 0x08-0x0c  trials
+  assign regs_in[127:96]  = aover;               // 0x0c-0x10  over
+  assign regs_in[159:128] = {31'b0, aack};       // 0x10-0x14  status
+  assign regs_in[191:160] = 32'b0;               // 0x14-0x1c
 
   wire run;
   assign rst_n = run;
