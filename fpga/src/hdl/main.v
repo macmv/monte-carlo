@@ -47,7 +47,6 @@ module main(
   wire [255:0] regs_out;
   wire [2:0] rgb_sel;
 
-  assign regs_in = regs_out;
   assign rgb_sel = regs_out[34:32];
 
   // clock wizard magic
