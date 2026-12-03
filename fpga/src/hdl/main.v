@@ -85,7 +85,7 @@ module main(
     .over(over)
   );
 
-  wire arun, areq, aack, aover, atrials;
+  wire arun, areq, aack, aover, atrials, arst_n;
   assign arun = regs_out[0];
   assign areq = regs_out[1];
 
@@ -103,7 +103,7 @@ module main(
   pi_cdc pi_cdc(
     .aclk(aclk),
     .clk(proc_clk),
-    .arst_n(),      // FROM AXIL
+    .arst_n(arst_n),
     .arun(arun),
     .areq(areq),
     .trials(trials),
@@ -154,7 +154,7 @@ module main(
     .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
 
     .clk_50MHz(aclk),
-    .rstn_50MHz(),
+    .rstn_50MHz(arst_n),
 
     .regs_out(regs_out),
     .regs_in(regs_in)
