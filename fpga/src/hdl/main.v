@@ -96,6 +96,7 @@ module main(
   assign regs_in[127:96]  = aover;               // 0x0c-0x10  over
   assign regs_in[159:128] = {31'b0, aack};       // 0x10-0x14  status
   assign regs_in[191:160] = 32'b0;               // 0x14-0x1c
+  assign regs_in[255:192] = 0;
 
   wire run;
   assign rst_n = run;
