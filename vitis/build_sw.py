@@ -41,6 +41,7 @@ app = client.create_app_component(
     platform=xpfm,
     domain=domain,
 )
+app.append_app_config(key="USER_LINK_LIBRARIES", values="m")
 app.import_files(from_loc=src, files=["main.c"], dest_dir_in_cmp="src")
 app.build()
 
