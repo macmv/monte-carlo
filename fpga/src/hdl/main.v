@@ -114,13 +114,6 @@ module main(
     .aack(aack)
   );
 
-  always @(posedge aclk) begin
-    if (arst_n) begin
-      arun <= 0;
-      areq <= 0;
-    end
-  end
-
   // Put some load on the sucker.
   assign led1_r = trials ^ over;
 
