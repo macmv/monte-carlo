@@ -35,18 +35,7 @@ module tb;
 
   integer i = 0;
 
-  always @(posedge aclk) begin
-    // TODO
-    // It drives arst n, arun, and areq directly in the aclk domain
-  end
-
   always @(posedge clk) begin
-    // TODO
-    // A behavioral model in the clk domain stands in for pi Monte Carlo:
-    // it is held at 0 while run = 0, and while run = 1 it advances trials every clk cycle and
-    // sets over to a fixed function of trials (for example, over = ~trials), so a torn pair is
-    // detectable
-    // timeout of 500 ns
     if (run == 0) begin
       trials <= 0;
       over <= 0;
