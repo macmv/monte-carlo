@@ -94,8 +94,8 @@ module main(
   assign regs_in[32:63]   = {29'b0, rgb_sel};    // 0x04-0x08  led readback
   assign regs_in[64:95]   = atrials;             // 0x08-0x0c  trials
   assign regs_in[96:127]  = aover;               // 0x0c-0x10  over
-  assign regs_in[128:159] = {31b'0, aack};       // 0x10-0x14  status
-  assign regs_in[160:191] = 32b'0;               // 0x14-0x1c
+  assign regs_in[128:159] = {31'b0, aack};       // 0x10-0x14  status
+  assign regs_in[160:191] = 32'b0;               // 0x14-0x1c
 
   wire run;
   assign rst_n = run;
