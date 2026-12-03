@@ -34,16 +34,22 @@ module pi_cdc(
     req_rising <= areq1 && !areq2;
   end
 
+  (* ASYNC_REG = "TRUE" *) reg aack0 = 0, aack1 = 0;
   always @(posedge clk) begin
     if (req_rising) begin
       // elsewhere, we set `assign regs_out[??] = atrials`
       atrials <= trials;
       aover <= over;
-      aack <= 1; // FIXME: need 2-ff async regs in aclk domain
+      aack0 <= 1;
     end
 
     if (!areq1) begin
-      aack <= 0;
+      aack0 <= 0;
     end
+  end
+
+  always @(posedge aclk) begin
+    aack1 <= aack0;
+    aack <= aack1;
   end
 endmodule
