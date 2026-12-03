@@ -1,10 +1,10 @@
 #include "sleep.h"
 #include "xil_io.h"
+#include "xil_printf.h"
 #include "xparameters.h"
 #include "xtime_l.h"
 #include <math.h>
 #include <unistd.h>
-include "xil_printf.h"
 #define CNTRL (XPAR_AXIL_REGS_0_BASEADDR)
 #define LED_REG_ADDR (XPAR_AXIL_REGS_0_BASEADDR + 0x04)
 #define TRIALS (XPAR_AXIL_REGS_0_BASEADDR + 0x08)
@@ -13,7 +13,7 @@ include "xil_printf.h"
 #define CNTRL_RUN 1 << 0
 #define CNTRL_REQ 1 << 1
 
-    void snapshot(uint32_t *trials, uint32_t *over) {
+void snapshot(uint32_t *trials, uint32_t *over) {
   uint32_t req = Xil_In32(CNTRL) | CNTRL_REQ;
   // turns req on
   Xil_Out32(CNTL, req);
