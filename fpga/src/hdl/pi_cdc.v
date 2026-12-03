@@ -13,8 +13,8 @@ module pi_cdc(
 );
   reg req_rising; //  in the clk domain
 
-  (* ASYNC_REG = "TRUE" *) reg arst_n0, arst_n1;
-  (* ASYNC_REG = "TRUE" *) reg arun0, arun1;
+  (* ASYNC_REG = "TRUE" *) reg arst_n0 = 0, arst_n1 = 0;
+  (* ASYNC_REG = "TRUE" *) reg arun0 = 0, arun1 = 0;
   always @(posedge clk) begin
     arst_n0 <= arst_n;
     arst_n1 <= arst_n0;
@@ -25,7 +25,7 @@ module pi_cdc(
     run <= arun1 && arst_n1;
   end
 
-  (* ASYNC_REG = "TRUE" *) reg areq0, areq1;
+  (* ASYNC_REG = "TRUE" *) reg areq0 = 0, areq1 = 0;
   reg areq2;
   always @(posedge clk) begin
     areq0 <= areq;
