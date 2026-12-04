@@ -38,6 +38,16 @@ if {[llength $xdc_files] > 0} {
     puts "WARNING: no .xdc files found in $xdc_dir"
 }
 
+# impl.xdc refers to clk_fpga_0, which comes from the PS7 and does not exist
+# during synthesis. Only apply it in implementation, after IP clocks exist.
+set impl_xdc [get_files -quiet -of_objects [get_filesets constrs_1] \
+    [file join $xdc_dir "impl.xdc"]]
+if {[llength $impl_xdc] > 0} {
+    set_property USED_IN_SYNTHESIS false $impl_xdc
+    set_property USED_IN_IMPLEMENTATION true $impl_xdc
+    set_property PROCESSING_ORDER LATE $impl_xdc
+}
+
 set ip_dir [file join $src_dir "ip"]
 set xci_files [glob -nocomplain [file join $ip_dir "*" "*.xci"]]
 
