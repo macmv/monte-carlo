@@ -96,10 +96,10 @@ int main(void) {
     uint32_t stdev_frac = big_stdev % 1000000;
 
     // <s> s trials <t1> over <o1> pi <pi> +- <sigma> 1s <pi_k> mean <m> sd <sd>
-    xil_printf("%llu s trials %u over %u pi %u.%u +- sigma%u.%u", n, trials1,
-               over1, pi, pi_frac, sigma, sigma_frac);
-    xil_printf(" 1s %u.%u mean %u.%u sd %u.%u\r\n", pi_k_print, pi_k_frac, mean,
-               mean_frac, stdev_p, stdev_frac);
+    xil_printf("%u s trials %06u over %u pi %u.%06u +- %u.%06u", (uint32_t)n,
+               trials1, over1, pi, pi_frac, sigma, sigma_frac);
+    xil_printf(" 1s %u.%06u mean %u.%u sd %u.%06u\r\n", pi_k_print, pi_k_frac,
+               mean, mean_frac, stdev_p, stdev_frac);
   }
 
   xil_printf("Blinking LED\r\n");
