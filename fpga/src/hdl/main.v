@@ -86,7 +86,12 @@ module main(
   );
 
   (* MARK_DEBUG = "TRUE" *)
-  wire arun, areq, aack, aover, atrials, arst_n;
+  wire arun, areq, aack, arst_n;
+  (* MARK_DEBUG = "TRUE" *)
+  wire [31:0] aover;
+  (* MARK_DEBUG = "TRUE" *)
+  wire [31:0] atrials;
+
   assign arun = regs_out[0];
   assign areq = regs_out[1];
 

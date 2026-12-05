@@ -1,4 +1,7 @@
 
+connect_debug_port u_ila_0/probe4 [get_nets [list aover]]
+connect_debug_port u_ila_0/probe5 [get_nets [list atrials]]
+
 create_debug_core u_ila_0 ila
 set_property ALL_PROBE_SAME_MU true [get_debug_cores u_ila_0]
 set_property ALL_PROBE_SAME_MU_CNT 1 [get_debug_cores u_ila_0]
@@ -12,11 +15,11 @@ set_property port_width 1 [get_debug_ports u_ila_0/clk]
 connect_debug_port u_ila_0/clk [get_nets [list clk_wiz_inst/inst/clk_out1]]
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe0]
 set_property port_width 32 [get_debug_ports u_ila_0/probe0]
-connect_debug_port u_ila_0/probe0 [get_nets [list {trip_count[0]} {trip_count[1]} {trip_count[2]} {trip_count[3]} {trip_count[4]} {trip_count[5]} {trip_count[6]} {trip_count[7]} {trip_count[8]} {trip_count[9]} {trip_count[10]} {trip_count[11]} {trip_count[12]} {trip_count[13]} {trip_count[14]} {trip_count[15]} {trip_count[16]} {trip_count[17]} {trip_count[18]} {trip_count[19]} {trip_count[20]} {trip_count[21]} {trip_count[22]} {trip_count[23]} {trip_count[24]} {trip_count[25]} {trip_count[26]} {trip_count[27]} {trip_count[28]} {trip_count[29]} {trip_count[30]} {trip_count[31]}]]
+connect_debug_port u_ila_0/probe0 [get_nets [list {word[0]} {word[1]} {word[2]} {word[3]} {word[4]} {word[5]} {word[6]} {word[7]} {word[8]} {word[9]} {word[10]} {word[11]} {word[12]} {word[13]} {word[14]} {word[15]} {word[16]} {word[17]} {word[18]} {word[19]} {word[20]} {word[21]} {word[22]} {word[23]} {word[24]} {word[25]} {word[26]} {word[27]} {word[28]} {word[29]} {word[30]} {word[31]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe1]
 set_property port_width 32 [get_debug_ports u_ila_0/probe1]
-connect_debug_port u_ila_0/probe1 [get_nets [list {word[0]} {word[1]} {word[2]} {word[3]} {word[4]} {word[5]} {word[6]} {word[7]} {word[8]} {word[9]} {word[10]} {word[11]} {word[12]} {word[13]} {word[14]} {word[15]} {word[16]} {word[17]} {word[18]} {word[19]} {word[20]} {word[21]} {word[22]} {word[23]} {word[24]} {word[25]} {word[26]} {word[27]} {word[28]} {word[29]} {word[30]} {word[31]}]]
+connect_debug_port u_ila_0/probe1 [get_nets [list {trip_count[0]} {trip_count[1]} {trip_count[2]} {trip_count[3]} {trip_count[4]} {trip_count[5]} {trip_count[6]} {trip_count[7]} {trip_count[8]} {trip_count[9]} {trip_count[10]} {trip_count[11]} {trip_count[12]} {trip_count[13]} {trip_count[14]} {trip_count[15]} {trip_count[16]} {trip_count[17]} {trip_count[18]} {trip_count[19]} {trip_count[20]} {trip_count[21]} {trip_count[22]} {trip_count[23]} {trip_count[24]} {trip_count[25]} {trip_count[26]} {trip_count[27]} {trip_count[28]} {trip_count[29]} {trip_count[30]} {trip_count[31]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe2]
 set_property port_width 32 [get_debug_ports u_ila_0/probe2]
@@ -27,12 +30,12 @@ set_property port_width 32 [get_debug_ports u_ila_0/probe3]
 connect_debug_port u_ila_0/probe3 [get_nets [list {over[0]} {over[1]} {over[2]} {over[3]} {over[4]} {over[5]} {over[6]} {over[7]} {over[8]} {over[9]} {over[10]} {over[11]} {over[12]} {over[13]} {over[14]} {over[15]} {over[16]} {over[17]} {over[18]} {over[19]} {over[20]} {over[21]} {over[22]} {over[23]} {over[24]} {over[25]} {over[26]} {over[27]} {over[28]} {over[29]} {over[30]} {over[31]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe4]
-set_property port_width 1 [get_debug_ports u_ila_0/probe4]
-connect_debug_port u_ila_0/probe4 [get_nets [list aover]]
+set_property port_width 32 [get_debug_ports u_ila_0/probe4]
+connect_debug_port u_ila_0/probe4 [get_nets [list {atrials[0]} {atrials[1]} {atrials[2]} {atrials[3]} {atrials[4]} {atrials[5]} {atrials[6]} {atrials[7]} {atrials[8]} {atrials[9]} {atrials[10]} {atrials[11]} {atrials[12]} {atrials[13]} {atrials[14]} {atrials[15]} {atrials[16]} {atrials[17]} {atrials[18]} {atrials[19]} {atrials[20]} {atrials[21]} {atrials[22]} {atrials[23]} {atrials[24]} {atrials[25]} {atrials[26]} {atrials[27]} {atrials[28]} {atrials[29]} {atrials[30]} {atrials[31]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe5]
-set_property port_width 1 [get_debug_ports u_ila_0/probe5]
-connect_debug_port u_ila_0/probe5 [get_nets [list atrials]]
+set_property port_width 32 [get_debug_ports u_ila_0/probe5]
+connect_debug_port u_ila_0/probe5 [get_nets [list {aover[0]} {aover[1]} {aover[2]} {aover[3]} {aover[4]} {aover[5]} {aover[6]} {aover[7]} {aover[8]} {aover[9]} {aover[10]} {aover[11]} {aover[12]} {aover[13]} {aover[14]} {aover[15]} {aover[16]} {aover[17]} {aover[18]} {aover[19]} {aover[20]} {aover[21]} {aover[22]} {aover[23]} {aover[24]} {aover[25]} {aover[26]} {aover[27]} {aover[28]} {aover[29]} {aover[30]} {aover[31]}]]
 create_debug_port u_ila_0 probe
 set_property PROBE_TYPE DATA_AND_TRIGGER [get_debug_ports u_ila_0/probe6]
 set_property port_width 1 [get_debug_ports u_ila_0/probe6]
