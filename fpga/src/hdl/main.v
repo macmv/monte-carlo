@@ -85,6 +85,7 @@ module main(
     .over(over)
   );
 
+  (* MARK_DEBUG = "TRUE" *)
   wire arun, areq, aack, aover, atrials, arst_n;
   assign arun = regs_out[0];
   assign areq = regs_out[1];
@@ -97,6 +98,7 @@ module main(
   assign regs_in[191:160] = 32'b0;               // 0x14-0x1c
   assign regs_in[255:192] = 0;
 
+  (* MARK_DEBUG = "TRUE" *)
   wire run;
   assign rst_n = run;
 
