@@ -56,9 +56,6 @@ module main(
   );
 
   wire rst_n;
-  wire en;
-
-  assign en = 1;
 
   (* MARK_DEBUG = "TRUE" *)
   wire [31:0] word;
@@ -69,10 +66,13 @@ module main(
   (* MARK_DEBUG = "TRUE" *)
   wire [31:0] over;
 
+  wire word_valid;
+
   rng rng(
     .clk(proc_clk),
     .rst_n(rst_n),
     .out_word(word),
+    .out_valid(word_valid),
     .trip_count(trip_count)
   );
 
@@ -80,7 +80,7 @@ module main(
     .clk(proc_clk),
     .rst_n(rst_n),
     .in_word(word),
-    .in_valid(en),
+    .in_valid(word_valid),
     .trials(trials),
     .over(over)
   );

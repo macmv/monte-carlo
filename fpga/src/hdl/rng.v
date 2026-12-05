@@ -4,6 +4,7 @@ module rng(
   input wire clk,
   input wire rst_n,
   output [31:0] out_word,
+  output        out_valid,
   output [31:0] trip_count
 );
   wire en;
@@ -43,6 +44,7 @@ module rng(
   end
 
   assign out_word = lfsr_word ^ prev_trng_word;
+  assign out_valid = trng_valid;
 endmodule
 
 // set: ft=verilog :
