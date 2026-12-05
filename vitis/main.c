@@ -93,7 +93,7 @@ int main(void) {
     uint64_t big_stdev =
         sqrt((sum_pi_k_2 - ((sum_pi_k * sum_pi_k) / n)) / (n - 1)) * 1000000;
     uint32_t stdev_p = big_stdev / 1000000;
-    uint32_t stdev_frac = big_stdev / 1000000;
+    uint32_t stdev_frac = big_stdev % 1000000;
 
     // <s> s trials <t1> over <o1> pi <pi> +- <sigma> 1s <pi_k> mean <m> sd <sd>
     xil_printf("%llu s trials %u over %u pi %u.%u +- sigma%u.%u", n, trials1,
