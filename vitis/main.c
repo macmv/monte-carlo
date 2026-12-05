@@ -66,7 +66,7 @@ int main(void) {
     delta_trials = trials1 - trials0;
     delta_over = over1 - over0;
     pi_hat_k = 4 * ((delta_trials - delta_over) / delta_trials);
-    p_hat = ((trials1 - over1) / trials1);
+    p_hat = (((double)(trials1 - over1)) / trials1);
     pi_hat = 4 * p_hat;
     stdev = 4 * sqrt(p_hat * (1 - p_hat) / trials1);
     n = n + 1;
