@@ -55,6 +55,8 @@ int main(void) {
     while (now < next) {
       XTime_GetTime(&now); // waits one second
     }
+    next += COUNTS_PER_SECOND;
+
     // t1, o1 are TRIALS and OVER from this snapshot, t0, o0 from the previous
     // one.
     trials0 = trials1;
